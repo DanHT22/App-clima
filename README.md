@@ -1,4 +1,4 @@
-# 🌤️ Aplicación del Clima
+# 🌤️ Aplicación del Clima - Daniela Heredia - CH29
 
 Una aplicación web moderna que obtiene datos meteorológicos en tiempo real usando la **API Fetch de JavaScript** y **Open-Meteo** (API meteorológica gratuita y de código abierto).
 
@@ -60,56 +60,46 @@ https://api.open-meteo.com/v1/forecast
 
 ## 🚀 Instalación y Uso
 
-### Opción 1: Ejecutar directamente en el navegador
+### ⭐ Forma más fácil: Abrir directamente en navegador
 
 ```bash
-# 1. Clonar o descargar el repositorio
-git clone https://github.com/tuusuario/app-clima.git
+# 1. Navega a la carpeta del proyecto
 cd app-clima
 
-# 2. Abrir en el navegador
-# Simplemente abre index.html en tu navegador favorito
-# O usa un servidor local:
+# 2. Abre src/index.html en tu navegador
+# Opción A: Doble clic en src/index.html
+# Opción B: Arrastra src/index.html al navegador
+```
 
+### 🖥️ Con servidor local (recomendado)
+
+```bash
 # Opción A: Con Python 3
+cd src
 python -m http.server 8000
 
 # Opción B: Con Node.js (http-server)
-npx http-server
+npx http-server src
 
 # Opción C: Con Live Server en VS Code
-# Instala la extensión "Live Server" y haz clic derecho en index.html
+# Instala la extensión "Live Server" y haz clic derecho en src/index.html
 ```
 
-Luego abre `http://localhost:8000` en tu navegador.
-
-### Opción 2: Instalar dependencias de desarrollo
-
-```bash
-# Instalar dependencias
-npm install
-
-# Ejecutar pruebas
-npm test
-
-# Ver cambios en tiempo real (watch mode)
-npm run test:watch
-
-# Iniciar servidor local
-npm run serve
-```
+Luego abre en tu navegador: `http://localhost:8000`
 
 ## 💻 Estructura de Archivos
 
 ```
 app-clima/
-├── index.html              # Interfaz HTML principal
-├── weather.js              # Módulo principal con función getWeather
-├── app.js                  # Lógica de la aplicación (UI y caché)
-├── weather.test.js         # Suite de pruebas unitarias
-├── package.json            # Configuración del proyecto
-├── README.md              # Este archivo
-└── SECURITY.md            # Guía de seguridad y consideraciones éticas
+├── src/
+│   ├── index.html              # Interfaz HTML principal
+│   └── js/
+│       ├── weather.js          # Módulo principal con función getWeather
+│       └── app.js              # Lógica de la aplicación (UI y caché)
+├── tests/
+│   └── weather.test.js         # Suite de pruebas unitarias (6 tests)
+├── README.md                   # Este archivo
+└── RESUMEN_PROYECTO.txt        # Resumen del proyecto para evaluación
 ```
 
 ## 🔧 API Principales
@@ -117,6 +107,8 @@ app-clima/
 ### getWeather(cityName)
 
 Obtiene datos meteorológicos de una ciudad.
+
+**Ubicación**: `src/js/weather.js`
 
 ```javascript
 /**
@@ -127,19 +119,20 @@ Obtiene datos meteorológicos de una ciudad.
  */
 
 // Ejemplo de uso:
-const weather = await getWeather("Madrid");
+const weather = await getWeather("Ciudad de México");
 console.log(`Temperatura: ${weather.temperature}°C`);
 console.log(`Clima: ${weather.description}`);
+
 // Output:
 // {
-//   city: "Madrid, España",
-//   latitude: 40.4168,
-//   longitude: -3.7038,
-//   temperature: 22,
+//   city: "Ciudad de México, México",
+//   latitude: 19.4326,
+//   longitude: -99.1332,
+//   temperature: 24,
 //   description: "Parcialmente nublado",
-//   humidity: 65,
-//   windSpeed: 12.5,
-//   timestamp: "2024-04-16T15:30:45.123Z",
+//   humidity: 60,
+//   windSpeed: 10.5,
+//   timestamp: "2026-04-16T15:30:45.123Z",
 //   weatherCode: 2
 // }
 ```
@@ -155,8 +148,8 @@ Obtiene datos de múltiples ciudades en paralelo.
  * @returns {Promise<Object[]>} Array de objetos con datos
  */
 
-const cities = ["Madrid", "Barcelona", "Valencia"];
-const weatherData = await getWeatherMultipleCities(cities);
+const ciudades = ["Ciudad de México", "Guadalajara", "Monterrey"];
+const weatherData = await getWeatherMultipleCities(ciudades);
 ```
 
 ## 🧪 Pruebas
@@ -173,14 +166,8 @@ La aplicación incluye **6 pruebas unitarias** que validan:
 ### Ejecutar pruebas
 
 ```bash
-# Opción 1: Con Node.js directo
-node weather.test.js
-
-# Opción 2: Con npm
-npm test
-
-# Opción 3: Con modo watch
-npm run test:watch
+# Con Node.js (necesitas Node.js instalado)
+node tests/weather.test.js
 ```
 
 ### Ejemplo de output:
@@ -193,17 +180,8 @@ npm run test:watch
 📋 Test 1: Obtener clima de una ciudad correctamente
   ✓ city definida
   ✓ latitude definida
-  ✓ longitude definida
   ...
 ✓ Test 1 PASADO: 11/11 validaciones exitosas
-
-📋 Test 2: Manejo de errores para ciudad inválida
-  ✓ error es Error
-  ✓ error incluye "no encontrada"
-  ...
-✓ Test 2 PASADO: 3/3 validaciones exitosas
-
-...
 
 📊 RESULTADOS: 6/6 tests pasados
 ============================================================
@@ -295,121 +273,52 @@ Error: El almacenamiento local está lleno.
 Se ha limpiado el caché.
 ```
 
-## 🔍 Debugging
+## � Cómo Navegar el Código
 
-### En la consola del navegador:
-```javascript
-// Ver caché actual
-console.log(JSON.parse(localStorage.getItem('weatherAppCache')));
+### `src/index.html`
+- Interfaz principal de la aplicación
+- Formulario de búsqueda de ciudades
+- Botones rápidos para 5 ciudades de México
+- Grid responsivo para mostrar datos del clima
 
-// Limpiar caché manualmente
-localStorage.removeItem('weatherAppCache');
+### `src/js/weather.js`
+- **Función principal**: `getWeather(cityName)`
+  - Valida entrada del usuario
+  - Consulta API Geocoding (obtiene lat/lon)
+  - Consulta API Weather (obtiene datos actuales)
+  - Retorna objeto con temperatura, humedad, viento, etc.
 
-// Obtener clima directamente
-const result = await getWeather("Madrid");
-console.log(result);
-```
+- **Función auxiliar**: `getWeatherDescription(code, isDay)`
+  - Interpreta códigos WMO (Organización Meteorológica Mundial)
+  - Devuelve descripción en español del clima
 
-### Con Node.js:
-```bash
-# Ejecutar con debugging
-NODE_DEBUG=* node weather.test.js
-```
+- **Función para múltiples ciudades**: `getWeatherMultipleCities(cities)`
+  - Procesa array de ciudades en paralelo
+  - Usa `Promise.allSettled()` para manejo robusto de errores
 
-## 📊 Estadísticas de Cobertura
+### `src/js/app.js`
+- **Gestión del caché**: Almacena datos por 30 minutos en localStorage
+- **Manejo de UI**: Muestra/oculta mensajes de error y éxito
+- **Interactividad**: Escucha eventos de búsqueda y clicks
+- **Grid de resultados**: Renderiza tarjetas con datos del clima
 
-- **Funciones**: 8 funciones principales
-- **Pruebas**: 6 tests unitarios
-- **Cobertura de errores**: Manejo de 5+ tipos de errores diferentes
-- **Líneas de código**: ~600 líneas de código funcional
+### `tests/weather.test.js`
+- Suite de 6 pruebas unitarias
+- Simula respuestas de API
+- Valida todos los casos: éxito, errores, tipos incorrectos
 
-## 🌍 Ejemplos de Uso
+## 🌟 Características Destacadas
 
-### Ejemplo 1: Uso básico en HTML
-```html
-<script src="weather.js"></script>
-<script>
-  async function buscarClima() {
-    try {
-      const result = await getWeather("Barcelona");
-      document.getElementById("resultado").innerHTML = `
-        <h2>${result.city}</h2>
-        <p>Temperatura: ${result.temperature}°C</p>
-        <p>Clima: ${result.description}</p>
-      `;
-    } catch (error) {
-      alert("Error: " + error.message);
-    }
-  }
-</script>
-```
-
-### Ejemplo 2: Uso en Node.js
-```javascript
-const { getWeather, getWeatherMultipleCities } = require('./weather.js');
-
-async function main() {
-  try {
-    const weather = await getWeather("Paris");
-    console.log(`Paris: ${weather.temperature}°C, ${weather.description}`);
-  } catch (error) {
-    console.error(error.message);
-  }
-}
-
-main();
-```
-
-### Ejemplo 3: Múltiples ciudades
-```javascript
-const ciudades = ["Madrid", "Barcelona", "Valencia", "Bilbao"];
-getWeatherMultipleCities(ciudades).then(resultados => {
-  resultados.forEach(r => {
-    console.log(`${r.city}: ${r.temperature}°C`);
-  });
-});
-```
-
-## 📈 Mejoras Futuras
-
-- [ ] Pronóstico de 7 días
-- [ ] Gráficos de tendencias
-- [ ] Alertas meteorológicas
-- [ ] Localización automática del usuario
-- [ ] Exportación a CSV/JSON
-- [ ] Modo oscuro/claro automático
-- [ ] PWA (Progressive Web App)
-- [ ] Historial de búsquedas
-
-## 🤝 Contribuciones
-
-Las contribuciones son bienvenidas. Por favor:
-
-1. Haz un fork del proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
-## 📝 Licencia
-
-Este proyecto está bajo la licencia **MIT** - ver el archivo [LICENSE](LICENSE) para más detalles.
-
-## 🙏 Agradecimientos
-
-- [Open-Meteo](https://open-meteo.com/) - Por su excelente API gratuita y de código abierto
-- Comunidad JavaScript/Web Development
-- Todos los contribuidores
-
-## 📞 Soporte
-
-Para reportar bugs o solicitar features:
-- 📧 Email: tumail@ejemplo.com
-- 🐛 GitHub Issues: [crear issue](https://github.com/tuusuario/app-clima/issues)
-- 💬 Discussions: [ver discusiones](https://github.com/tuusuario/app-clima/discussions)
+✨ **Completamente funcional**: Las APIs reales funcionan sin configuración
+✨ **Caché inteligente**: Reduce carga de servidores con almacenamiento local
+✨ **Interfaz hermosa**: Gradientes, animaciones y completamente responsiva
+✨ **Pruebas completas**: 6 tests automatizados incluidos
+✨ **Código documentado**: JSDoc comments en todas las funciones
+✨ **Manejo de errores**: Mensajes claros para cada tipo de problema
 
 ---
 
-**Última actualización**: 16 de abril de 2024  
+**Última actualización**: 16 de abril de 2026  
 **Versión**: 1.0.0  
-**Estado**: ✅ Producción
+**Estado**: ✅ Completo y Funcional  
+**Autor**: Daniela Heredia
